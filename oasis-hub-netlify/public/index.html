@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OASIS — Ecosistema Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --black2: #111111;
+  --black3: #1a1a1a;
+  --black4: #222222;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --white: #f5f5f5;
+  --white2: #c8c8c8;
+  --white3: #888;
+  --navy: #1a3a5c;
+  --blue: #2563eb;
+  --blue2: #3b82f6;
+  --blue-dim: rgba(37,99,235,0.12);
+  --blue-dim2: rgba(37,99,235,0.06);
+  --fit: #e8a020;
+  --fisio: #3b82f6;
+  --club: #10b981;
+  --estudio: #a855f7;
+  --red: #ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* ══════════════════════════════════════
+   HOME — ORGANIGRAMA
+══════════════════════════════════════ */
+#screen-home{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:48px 24px 80px;
+}
+.home-header{text-align:center;margin-bottom:56px;}
+.home-header .eyebrow{font-size:11px;letter-spacing:4px;color:var(--white3);font-family:'Syne',sans-serif;text-transform:uppercase;margin-bottom:12px;}
+.home-header h1{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;letter-spacing:-1px;line-height:1;}
+.home-header h1 span{color:var(--blue2);}
+.home-header p{color:var(--white3);font-size:14px;margin-top:10px;}
+
+/* Organigrama */
+.org-root{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:960px;}
+
+.org-top{
+  background:var(--black3);border:1px solid var(--border2);border-radius:12px;
+  padding:16px 40px;text-align:center;position:relative;
+}
+.org-top .org-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);}
+.org-top .org-role{font-size:11px;color:var(--white3);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+/* Connector lines */
+.org-connector{width:1px;height:40px;background:var(--border2);}
+.org-hline{display:flex;align-items:flex-start;position:relative;width:100%;}
+.org-hline::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:calc(100% - 180px);height:1px;background:var(--border2);
+}
+
+.org-pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;
+  padding-top:40px;
+}
+
+.org-pillar{
+  position:relative;cursor:pointer;
+  background:var(--black2);border:1px solid var(--border);border-radius:14px;
+  padding:24px 16px;text-align:center;
+  transition:all 0.25s ease;
+}
+.org-pillar::before{
+  content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:1px;height:40px;background:var(--border2);
+}
+.org-pillar:hover{border-color:var(--blue2);background:var(--black3);transform:translateY(-4px);}
+.org-pillar:hover .pillar-icon{transform:scale(1.15);}
+.pillar-icon{font-size:28px;margin-bottom:10px;display:block;transition:transform 0.2s;}
+.pillar-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);}
+.pillar-sub{font-size:11px;color:var(--white3);margin-top:4px;line-height:1.4;}
+.pillar-badge{
+  position:absolute;top:10px;right:10px;
+  width:8px;height:8px;border-radius:50%;background:var(--blue2);
+  box-shadow:0 0 8px var(--blue2);
+}
+
+.org-pillars2{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;
+  padding-top:40px;margin-top:16px;
+}
+
+/* ══════════════════════════════════════
+   INNER LAYOUT (todos los sub-dashboards)
+══════════════════════════════════════ */
+.inner{min-height:100vh;display:flex;flex-direction:column;}
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:16px 32px;
+  border-bottom:1px solid var(--border);background:var(--black2);position:sticky;top:0;z-index:100;
+}
+.back-btn{
+  background:none;border:1px solid var(--border);border-radius:8px;
+  color:var(--white3);font-size:12px;padding:6px 14px;cursor:pointer;
+  font-family:'Syne',sans-serif;letter-spacing:1px;transition:all 0.2s;display:flex;align-items:center;gap:6px;
+}
+.back-btn:hover{border-color:var(--border2);color:var(--white);}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;flex:1;}
+.topbar-icon{font-size:20px;}
+
+.inner-body{flex:1;padding:32px;}
+
+/* Negocio selector */
+.negocio-selector{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;
+}
+.neg-btn{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;
+  border-radius:8px;border:1px solid var(--border);background:none;
+  color:var(--white3);font-size:12px;font-weight:500;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all 0.2s;
+}
+.neg-btn:hover{border-color:var(--border2);color:var(--white);}
+.neg-btn.active{border-color:currentColor;background:rgba(255,255,255,0.05);}
+.neg-btn[data-neg="oasis_fit"]{color:var(--fit);}
+.neg-btn[data-neg="fisioterapia"]{color:var(--fisio);}
+.neg-btn[data-neg="club_natacion"]{color:var(--club);}
+.neg-btn[data-neg="oasis_estudio"]{color:var(--estudio);}
+.neg-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* Tabs */
+.inner-tabs{display:flex;gap:2px;margin-bottom:28px;border-bottom:1px solid var(--border);}
+.inner-tab{
+  padding:10px 20px;font-size:12px;font-weight:500;color:var(--white3);
+  cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;
+  transition:all 0.2s;font-family:'Syne',sans-serif;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:-1px;
+}
+.inner-tab:hover{color:var(--white);}
+.inner-tab.active{color:var(--white);border-bottom-color:var(--blue2);}
+.inner-panel{display:none;}
+.inner-panel.active{display:block;}
+
+/* Cards */
+.cards-row{display:grid;gap:16px;margin-bottom:24px;}
+.cards-row.col2{grid-template-columns:1fr 1fr;}
+.cards-row.col3{grid-template-columns:repeat(3,1fr);}
+.cards-row.col4{grid-template-columns:repeat(4,1fr);}
+.card{background:var(--black2);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.card:hover{border-color:var(--border2);}
+.card-label{font-size:10px;letter-spacing:2px;color:var(--white3);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:10px;}
+.card-value{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1;}
+.card-sub{font-size:11px;color:var(--white3);margin-top:6px;}
+
+.section-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white2);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-size:10px;letter-spacing:2px;color:var(--white3);text-transform:uppercase;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:'Syne',sans-serif;}
+.data-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--black3);}
+
+/* Form elements */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:10px;letter-spacing:2px;color:var(--white3);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--black3);border:1px solid var(--border);border-radius:8px;
+  padding:10px 12px;color:var(--white);font-family:'Inter',sans-serif;font-size:13px;
+  outline:none;transition:border-color 0.2s;resize:vertical;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue2);}
+.field select option{background:var(--black3);}
+
+/* Buttons */
+.btn{padding:9px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;border:none;font-family:'Syne',sans-serif;letter-spacing:1px;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-blue:hover{background:var(--blue2);}
+.btn-ghost{background:none;border:1px solid var(--border);color:var(--white3);}
+.btn-ghost:hover{border-color:var(--border2);color:var(--white);}
+.btn-danger{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--red);}
+.btn-danger:hover{background:rgba(239,68,68,0.2);}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:0.5px;}
+.b-active{background:rgba(16,185,129,0.15);color:#10b981;}
+.b-paused{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.b-draft{background:rgba(255,255,255,0.08);color:var(--white3);}
+.b-done{background:rgba(37,99,235,0.15);color:var(--blue2);}
+.b-blue{background:rgba(37,99,235,0.12);color:var(--blue2);}
+
+/* Progress */
+.progress{background:var(--black3);border-radius:4px;height:5px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.6s ease;}
+
+/* List items */
+.list-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.list-item:last-child{border-bottom:none;}
+.list-item-main{flex:1;min-width:0;}
+.list-item-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.list-item-sub{font-size:11px;color:var(--white3);line-height:1.5;}
+.list-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+
+/* Checklist */
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;}
+.check-item input[type=checkbox]{
+  width:16px;height:16px;accent-color:var(--blue2);cursor:pointer;flex-shrink:0;
+}
+.check-item label{font-size:13px;color:var(--white2);cursor:pointer;flex:1;}
+.check-item.done label{color:var(--white3);text-decoration:line-through;}
+
+/* Metric input row */
+.metric-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.metric-name{font-size:12px;color:var(--white3);min-width:140px;}
+.metric-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;}
+
+/* Status dot */
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;}
+.dot-green{background:#10b981;}
+.dot-yellow{background:#f59e0b;}
+.dot-red{background:var(--red);}
+.dot-blue{background:var(--blue2);}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--black3);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;color:var(--white);z-index:9999;transform:translateY(60px);opacity:0;transition:all 0.3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;backdrop-filter:blur(6px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--black2);border:1px solid var(--border2);border-radius:16px;padding:28px;width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform 0.2s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;margin-bottom:20px;text-transform:uppercase;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;}
+
+/* Empty */
+.empty{text-align:center;padding:48px 20px;color:var(--white3);}
+.empty-icon{font-size:36px;margin-bottom:10px;}
+.empty p{font-size:13px;line-height:1.6;}
+
+/* Chatbot */
+.chat-fab{position:fixed;bottom:28px;right:28px;z-index:500;width:52px;height:52px;background:var(--blue);border-radius:50%;border:none;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,99,235,0.4);transition:all 0.2s;}
+.chat-fab:hover{background:var(--blue2);transform:scale(1.08);}
+.chat-panel{position:fixed;bottom:92px;right:28px;z-index:500;width:360px;max-height:520px;background:var(--black2);border:1px solid var(--border2);border-radius:16px;display:flex;flex-direction:column;transform:translateY(20px) scale(0.95);opacity:0;pointer-events:none;transition:all 0.25s;transform-origin:bottom right;}
+.chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.chat-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.chat-head-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;flex:1;}
+.chat-head-sub{font-size:10px;color:var(--white3);}
+.chat-close{background:none;border:none;color:var(--white3);cursor:pointer;font-size:16px;padding:2px;}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:340px;}
+.chat-msg{max-width:82%;padding:10px 13px;border-radius:10px;font-size:12px;line-height:1.6;}
+.chat-msg.bot{background:var(--black3);color:var(--white2);align-self:flex-start;border-radius:4px 10px 10px 10px;}
+.chat-msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-radius:10px 4px 10px 10px;}
+.chat-input-row{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.chat-input{flex:1;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--white);font-size:12px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;}
+.chat-input:focus{border-color:var(--blue2);}
+.chat-send{background:var(--blue);border:none;border-radius:8px;color:#fff;padding:8px 12px;cursor:pointer;font-size:14px;transition:background 0.2s;}
+.chat-send:hover{background:var(--blue2);}
+
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--black4);border-radius:2px;}
+.central-nav-btn{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1px solid transparent;background:none;color:var(--white3);font-size:12px;font-family:'Syne',sans-serif;font-weight:500;letter-spacing:0.5px;cursor:pointer;transition:all 0.2s;}
+.central-nav-btn:hover{background:var(--black3);color:var(--white);}
+.central-nav-btn.active{background:var(--blue-dim);color:var(--blue2);border-color:rgba(37,99,235,0.15);}
+.central-panel{display:none;}
+.central-panel.active{display:block;}
+
+@media(max-width:768px){
+  .org-pillars{grid-template-columns:repeat(2,1fr);}
+  .org-pillars2{grid-template-columns:repeat(2,1fr);}
+  .cards-row.col4{grid-template-columns:repeat(2,1fr);}
+  .cards-row.col3{grid-template-columns:1fr 1fr;}
+  .cards-row.col2{grid-template-columns:1fr;}
+  .inner-body{padding:16px;}
+  .topbar{padding:12px 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HOME — ORGANIGRAMA
+══════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="home-header">
+    <div class="eyebrow">Ecosistema Marketing</div>
+    <h1>OASIS <span>HUB</span></h1>
+    <p>Genaro Ontiveros Ayala — Dirección Marketing</p>
+  </div>
+
+  <div class="org-root">
+    <!-- Nodo raíz -->
+    <div class="org-top">
+      <div class="org-name">GENARO ONTIVEROS</div>
+      <div class="org-role">Dirección de Marketing</div>
+    </div>
+    <div class="org-connector"></div>
+
+    <!-- 4 pilares principales -->
+    <div class="org-pillars">
+      <div class="org-pillar" onclick="goTo('contenido')">
+        <div class="pillar-badge"></div>
+        <span class="pillar-icon">📱</span>
+        <div class="pillar-label">Contenido<br>Orgánico</div>
+        <div class="pillar-sub">Valor · Divertido · Testimonio</div>
+      </div>
+      <div class="org-pillar" onclick="goTo('ads')">
+        <div class="pillar-badge"></div>
+        <span class="pillar-icon">📣</span>
+        <div class="pillar-label">Ads Meta</div>
+        <div class="pillar-sub">Campañas · Creativos · Métricas</div>
+      </div>
+      <div class="org-pillar" onclick="goTo('aquamundo')">
+        <span class="pillar-icon">🌊</span>
+        <div class="pillar-label">Oasis Kids<br>Aquamundo</div>
+        <div class="pillar-sub">Universo · Contenido · Activaciones</div>
+      </div>
+      <div class="org-pillar" onclick="goTo('eventos')">
+        <span class="pillar-icon">🎯</span>
+        <div class="pillar-label">Eventos<br>& RP</div>
+        <div class="pillar-sub">Estratégicos · Alianzas · Leads</div>
+      </div>
+    </div>
+
+    <!-- 3 pilares secundarios -->
+    <div class="org-pillars2">
+      <div class="org-pillar" onclick="goTo('sistemas')" style="margin-top:32px;">
+        <span class="pillar-icon">⚙️</span>
+        <div class="pillar-label">Sistemas &<br>Procesos</div>
+        <div class="pillar-sub">Flujos · Docs · Estándares</div>
+      </div>
+      <div class="org-pillar" onclick="goTo('central')" style="margin-top:32px;border-color:rgba(37,99,235,0.3);">
+        <div class="pillar-badge" style="background:#fff;box-shadow:0 0 8px #fff;"></div>
+        <span class="pillar-icon">🎛️</span>
+        <div class="pillar-label">Dashboard<br>Central</div>
+        <div class="pillar-sub">KPIs · Metas · Reunión semanal</div>
+      </div>
+      <div class="org-pillar" onclick="goTo('reporte')" style="margin-top:32px;">
+        <span class="pillar-icon">📊</span>
+        <div class="pillar-label">Reporte &<br>Análisis</div>
+        <div class="pillar-sub">Datos · Decisiones · Escalamiento</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CONTENIDO ORGÁNICO
+══════════════════════════════════════ -->
+<div id="screen-contenido" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">📱</span>
+      <div class="topbar-title">CONTENIDO ORGÁNICO</div>
+      <div id="neg-label-contenido" style="font-size:12px;color:var(--white3);font-family:'Syne',sans-serif;letter-spacing:1px;"></div>
+    </div>
+    <div class="inner-body">
+      <div class="negocio-selector" id="neg-sel-contenido">
+        <button class="neg-btn active" data-neg="oasis_fit" onclick="selectNeg('contenido','oasis_fit',this)"><span class="neg-dot"></span>Oasis Fit</button>
+        <button class="neg-btn" data-neg="fisioterapia" onclick="selectNeg('contenido','fisioterapia',this)"><span class="neg-dot"></span>Fisioterapia</button>
+        <button class="neg-btn" data-neg="club_natacion" onclick="selectNeg('contenido','club_natacion',this)"><span class="neg-dot"></span>Club Natación</button>
+        <button class="neg-btn" data-neg="oasis_estudio" onclick="selectNeg('contenido','oasis_estudio',this)"><span class="neg-dot"></span>Oasis Estudio</button>
+      </div>
+
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('contenido','semana')">Semana</button>
+        <button class="inner-tab" onclick="switchTab('contenido','guiones')">Guiones</button>
+        <button class="inner-tab" onclick="switchTab('contenido','checklist')">Checklist Diario</button>
+      </div>
+
+      <!-- SEMANA -->
+      <div class="inner-panel active" id="contenido-semana">
+        <div class="section-title">Estado semanal de videos</div>
+        <div class="cards-row col3" id="cont-stats"></div>
+        <div class="section-title" style="margin-top:24px;">Videos de la semana</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="data-table" id="cont-table">
+            <thead><tr><th>Tipo</th><th>Título</th><th>Estado</th><th>Fecha pub.</th><th></th></tr></thead>
+            <tbody id="cont-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;"><button class="btn btn-blue" onclick="openModal('modal-video')">+ Agregar video</button></div>
+      </div>
+
+      <!-- GUIONES -->
+      <div class="inner-panel" id="contenido-guiones">
+        <div id="guion-tipo-selector" style="display:flex;gap:8px;margin-bottom:20px;">
+          <button class="btn btn-ghost active-tipo" onclick="selectGuionTipo(this,'valor')" style="border-color:var(--blue2);color:var(--blue2);">💎 Valor</button>
+          <button class="btn btn-ghost" onclick="selectGuionTipo(this,'divertido')">😂 Divertido</button>
+          <button class="btn btn-ghost" onclick="selectGuionTipo(this,'testimonio')">⭐ Testimonio</button>
+        </div>
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Guion & Estructura</div>
+            <div class="field"><label>Título del video</label><input type="text" id="g-titulo" placeholder="Ej: 3 errores de natación..."></div>
+            <div class="field"><label>Hook (primeros 3 seg)</label><input type="text" id="g-hook" placeholder="Frase o imagen de apertura..."></div>
+            <div class="field"><label>Idea principal</label><textarea id="g-idea" rows="3" placeholder="¿Qué problema resuelve?"></textarea></div>
+            <div class="field"><label>Guion completo</label><textarea id="g-guion" rows="8" placeholder="Estructura del video..."></textarea></div>
+            <button class="btn btn-blue" onclick="saveGuion()">💾 Guardar guion</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Links de referencia</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <input type="url" id="g-link-url" class="field input" placeholder="https://..." style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--white);font-size:12px;outline:none;">
+              <input type="text" id="g-link-nota" class="field input" placeholder="¿Qué te gustó?" style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--white);font-size:12px;outline:none;">
+              <button class="btn btn-ghost" onclick="addGuionLink()">+ Agregar link</button>
+            </div>
+            <div id="g-links-list" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHECKLIST -->
+      <div class="inner-panel" id="contenido-checklist">
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Checklist diario de contenido</div>
+            <div id="cont-checklist-list"></div>
+            <div style="margin-top:14px;display:flex;gap:8px;">
+              <input type="text" id="new-check-input" placeholder="Agregar tarea..." style="flex:1;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--white);font-size:12px;outline:none;" onkeydown="if(event.key==='Enter')addCheck('contenido')">
+              <button class="btn btn-blue" onclick="addCheck('contenido')">+</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Frecuencia base semanal</div>
+            <div style="font-size:12px;color:var(--white3);margin-bottom:16px;">3 piezas por negocio · 12 total / semana</div>
+            <div id="freq-bars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADS META
+══════════════════════════════════════ -->
+<div id="screen-ads" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">📣</span>
+      <div class="topbar-title">ADS META</div>
+    </div>
+    <div class="inner-body">
+      <div class="negocio-selector" id="neg-sel-ads">
+        <button class="neg-btn active" data-neg="oasis_fit" onclick="selectNeg('ads','oasis_fit',this)"><span class="neg-dot"></span>Oasis Fit</button>
+        <button class="neg-btn" data-neg="fisioterapia" onclick="selectNeg('ads','fisioterapia',this)"><span class="neg-dot"></span>Fisioterapia</button>
+        <button class="neg-btn" data-neg="club_natacion" onclick="selectNeg('ads','club_natacion',this)"><span class="neg-dot"></span>Club Natación</button>
+        <button class="neg-btn" data-neg="oasis_estudio" onclick="selectNeg('ads','oasis_estudio',this)"><span class="neg-dot"></span>Oasis Estudio</button>
+      </div>
+
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('ads','campana')">Campaña</button>
+        <button class="inner-tab" onclick="switchTab('ads','creativos')">Creativos A/B</button>
+        <button class="inner-tab" onclick="switchTab('ads','metricas')">Métricas</button>
+        <button class="inner-tab" onclick="switchTab('ads','reporte')">Reporte Semanal</button>
+      </div>
+
+      <div class="inner-panel active" id="ads-campana">
+        <div class="cards-row col3" id="ads-kpis"></div>
+        <div class="section-title" style="margin-top:8px;">Estado de campaña</div>
+        <div class="card" id="ads-campaign-card">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;" id="ads-campaign-fields">
+            <div class="field"><label>Objetivo</label><select id="ads-objetivo"><option>Mensajes</option><option>Conversión</option><option>Alcance</option></select></div>
+            <div class="field"><label>Estado</label><select id="ads-estado"><option value="activa">🟢 Activa</option><option value="pausada">🟡 Pausada</option><option value="borrador">⚪ Borrador</option></select></div>
+            <div class="field"><label>Presupuesto diario ($)</label><input type="number" id="ads-presupuesto" placeholder="0"></div>
+            <div class="field"><label>Segmentación</label><input type="text" id="ads-segmentacion" placeholder="Ej: Mujeres 25-45, Villahermosa"></div>
+            <div class="field"><label>Fecha inicio</label><input type="date" id="ads-fecha"></div>
+            <div class="field"><label>Notas estratégicas</label><input type="text" id="ads-notas" placeholder="Observaciones..."></div>
+          </div>
+          <button class="btn btn-blue" style="margin-top:4px;" onclick="saveAdsCampaign()">💾 Guardar</button>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="ads-creativos">
+        <div class="section-title">Pruebas A/B activas</div>
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Creativo</th><th>Tipo</th><th>CTR</th><th>CPL</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="creativos-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-creativo')">+ Agregar creativo</button>
+      </div>
+
+      <div class="inner-panel" id="ads-metricas">
+        <div class="section-title">Métricas clave — semana actual</div>
+        <div class="cards-row col3" id="ads-metricas-cards"></div>
+        <div class="card" style="margin-top:0;">
+          <div class="card-label" style="margin-bottom:16px;">Ingresar métricas semanales</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+            <div class="field"><label>CPL — Costo por lead $</label><input type="number" id="m-cpl" placeholder="0.00"></div>
+            <div class="field"><label>% Conversión</label><input type="number" id="m-conv" placeholder="0.0"></div>
+            <div class="field"><label>Gasto total $</label><input type="number" id="m-gasto" placeholder="0.00"></div>
+            <div class="field"><label>Leads generados</label><input type="number" id="m-leads" placeholder="0"></div>
+            <div class="field"><label>Semana anterior CPL $</label><input type="number" id="m-cpl-prev" placeholder="0.00"></div>
+            <div class="field"><label>Semana anterior Gasto $</label><input type="number" id="m-gasto-prev" placeholder="0.00"></div>
+          </div>
+          <button class="btn btn-blue" style="margin-top:4px;" onclick="saveMetricas()">💾 Guardar métricas</button>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="ads-reporte">
+        <div class="section-title">Reporte semanal</div>
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Resumen de la semana</div>
+            <div class="field"><label>Leads por negocio</label><input type="text" id="r-leads" placeholder="Fit: 12 / Fisio: 8 / ..."></div>
+            <div class="field"><label>Gasto total $</label><input type="number" id="r-gasto" placeholder="0.00"></div>
+            <div class="field"><label>Creativo ganador</label><input type="text" id="r-creativo" placeholder="Describe el creativo que mejor funcionó"></div>
+            <div class="field"><label>Decisión estratégica</label><textarea id="r-decision" rows="3" placeholder="¿Qué harás diferente la próxima semana?"></textarea></div>
+            <button class="btn btn-blue" onclick="saveReporte()">💾 Guardar reporte</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Historial de reportes</div>
+            <div id="reportes-historial" style="max-height:300px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     AQUAMUNDO
+══════════════════════════════════════ -->
+<div id="screen-aquamundo" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">🌊</span>
+      <div class="topbar-title">OASIS KIDS — AQUAMUNDO</div>
+    </div>
+    <div class="inner-body">
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('aquamundo','universo')">Universo</button>
+        <button class="inner-tab" onclick="switchTab('aquamundo','contenido')">Contenido</button>
+        <button class="inner-tab" onclick="switchTab('aquamundo','activaciones')">Activaciones</button>
+        <button class="inner-tab" onclick="switchTab('aquamundo','medicion')">Medición</button>
+      </div>
+
+      <div class="inner-panel active" id="aquamundo-universo">
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Personajes del universo</div>
+            <div id="personajes-list" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            <button class="btn btn-blue" onclick="openModal('modal-personaje')">+ Agregar personaje</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Historia & Valores</div>
+            <div class="field"><label>Narrativa del universo</label><textarea id="aq-historia" rows="5" placeholder="¿Cuál es la historia de Aquamundo?"></textarea></div>
+            <div class="field"><label>Valores alineados a Oasis</label><textarea id="aq-valores" rows="3" placeholder="Perseverancia, trabajo en equipo..."></textarea></div>
+            <button class="btn btn-blue" onclick="saveUniverso()">💾 Guardar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="aquamundo-contenido">
+        <div class="section-title">Micro videos animados</div>
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Título</th><th>Personaje</th><th>Estado</th><th>Integración</th><th></th></tr></thead>
+            <tbody id="aq-videos-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-aq-video')">+ Agregar micro video</button>
+      </div>
+
+      <div class="inner-panel" id="aquamundo-activaciones">
+        <div class="section-title">Activaciones internas</div>
+        <div class="cards-row col3">
+          <div class="card">
+            <div class="card-label">📜 Diplomas</div>
+            <div id="diplomas-list" style="margin-bottom:10px;"></div>
+            <button class="btn btn-ghost" onclick="addActivacion('diploma')">+ Agregar</button>
+          </div>
+          <div class="card">
+            <div class="card-label">🎯 Stickers</div>
+            <div id="stickers-list" style="margin-bottom:10px;"></div>
+            <button class="btn btn-ghost" onclick="addActivacion('sticker')">+ Agregar</button>
+          </div>
+          <div class="card">
+            <div class="card-label">🎪 Experiencias temáticas</div>
+            <div id="experiencias-list" style="margin-bottom:10px;"></div>
+            <button class="btn btn-ghost" onclick="addActivacion('experiencia')">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="aquamundo-medicion">
+        <div class="cards-row col3">
+          <div class="card"><div class="card-label">Engagement infantil</div><div class="field" style="margin:0;"><input type="number" id="aq-engagement" placeholder="%" style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-size:13px;outline:none;width:100%;text-align:center;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;"></div></div>
+          <div class="card"><div class="card-label">Referidos</div><div class="field" style="margin:0;"><input type="number" id="aq-referidos" placeholder="0" style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-size:28px;font-weight:800;font-family:'Syne',sans-serif;outline:none;width:100%;text-align:center;"></div></div>
+          <div class="card"><div class="card-label">Retención %</div><div class="field" style="margin:0;"><input type="number" id="aq-retencion" placeholder="%" style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-size:28px;font-weight:800;font-family:'Syne',sans-serif;outline:none;width:100%;text-align:center;"></div></div>
+        </div>
+        <button class="btn btn-blue" style="margin-top:8px;" onclick="saveMedicion()">💾 Guardar métricas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EVENTOS & RP
+══════════════════════════════════════ -->
+<div id="screen-eventos" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">🎯</span>
+      <div class="topbar-title">EVENTOS & RELACIONES PÚBLICAS</div>
+    </div>
+    <div class="inner-body">
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('eventos','pipeline')">Pipeline eventos</button>
+        <button class="inner-tab" onclick="switchTab('eventos','alianzas')">Alianzas & RP</button>
+        <button class="inner-tab" onclick="switchTab('eventos','leads')">Leads capturados</button>
+        <button class="inner-tab" onclick="switchTab('eventos','seguimiento')">Post-evento</button>
+      </div>
+
+      <div class="inner-panel active" id="eventos-pipeline">
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Evento</th><th>Tipo</th><th>Fecha</th><th>Estado</th><th>Leads est.</th><th></th></tr></thead>
+            <tbody id="eventos-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-evento')">+ Nuevo evento</button>
+      </div>
+
+      <div class="inner-panel" id="eventos-alianzas">
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Alianzas & Colaboraciones</div>
+            <div id="alianzas-list" style="margin-bottom:12px;"></div>
+            <button class="btn btn-blue" onclick="openModal('modal-alianza')">+ Agregar alianza</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Influencers estratégicos</div>
+            <div id="influencers-list" style="margin-bottom:12px;"></div>
+            <button class="btn btn-ghost" onclick="openModal('modal-influencer')">+ Agregar influencer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="eventos-leads">
+        <div class="section-title">Base de leads por evento</div>
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Nombre</th><th>Teléfono</th><th>Negocio interés</th><th>Evento</th><th>Estado</th></tr></thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-lead-evento')">+ Registrar lead</button>
+      </div>
+
+      <div class="inner-panel" id="eventos-seguimiento">
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Seguimiento post-evento</div>
+            <div id="seguimiento-list" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            <button class="btn btn-blue" onclick="openModal('modal-seguimiento')">+ Agregar seguimiento</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Oferta especial activa</div>
+            <div class="field"><label>Descripción de la oferta</label><textarea id="oferta-desc" rows="3" placeholder="Ej: 20% descuento primer mes..."></textarea></div>
+            <div class="field"><label>Válida hasta</label><input type="date" id="oferta-fecha"></div>
+            <button class="btn btn-blue" onclick="saveOferta()">💾 Guardar oferta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DASHBOARD CENTRAL
+══════════════════════════════════════ -->
+<div id="screen-central" class="screen">
+  <div style="display:flex;min-height:100vh;">
+
+    <!-- Sidebar navegación pilares -->
+    <div id="central-nav" style="width:200px;flex-shrink:0;background:var(--black2);border-right:1px solid var(--border);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--white3);padding:8px 10px 12px;text-transform:uppercase;">Pilares</div>
+      <button class="central-nav-btn active" onclick="switchCentral('kpis',this)">🎛️ KPIs Globales</button>
+      <button class="central-nav-btn" onclick="switchCentral('metas',this)">🎯 Metas</button>
+      <button class="central-nav-btn" onclick="switchCentral('reunion',this)">📋 Reunión Semanal</button>
+      <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+      <div style="font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;color:var(--white3);padding:4px 10px 8px;text-transform:uppercase;">Ir a pilares</div>
+      <button class="central-nav-btn" onclick="goTo('contenido')">📱 Contenido</button>
+      <button class="central-nav-btn" onclick="goTo('ads')">📣 Ads Meta</button>
+      <button class="central-nav-btn" onclick="goTo('aquamundo')">🌊 Aquamundo</button>
+      <button class="central-nav-btn" onclick="goTo('eventos')">🎯 Eventos</button>
+      <button class="central-nav-btn" onclick="goTo('reporte')">📊 Reporte</button>
+      <button class="central-nav-btn" onclick="goTo('sistemas')">⚙️ Sistemas</button>
+      <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+      <button class="back-btn" onclick="goHome()" style="width:100%;justify-content:center;">← Inicio</button>
+    </div>
+
+    <!-- Contenido central -->
+    <div style="flex:1;overflow-y:auto;">
+      <div class="topbar" style="position:sticky;top:0;z-index:50;">
+        <span class="topbar-icon">🎛️</span>
+        <div class="topbar-title">DASHBOARD CENTRAL</div>
+        <span id="central-date" style="font-size:11px;color:var(--white3);font-family:'Syne',sans-serif;"></span>
+      </div>
+      <div class="inner-body">
+
+        <!-- Panel: KPIs -->
+        <div id="central-kpis" class="central-panel active">
+          <div class="section-title">KPIs globales del ecosistema</div>
+          <div class="cards-row col4">
+            <div class="card"><div class="card-label">Leads totales</div><div class="card-value" id="kpi-leads" style="color:var(--blue2)">—</div><div class="card-sub">Esta semana</div></div>
+            <div class="card"><div class="card-label">Inscritos</div><div class="card-value" id="kpi-inscritos" style="color:#10b981">—</div><div class="card-sub">Esta semana</div></div>
+            <div class="card"><div class="card-label">Gasto en Ads</div><div class="card-value" id="kpi-gasto" style="color:var(--red)">$—</div><div class="card-sub">Esta semana</div></div>
+            <div class="card"><div class="card-label">% Conversión</div><div class="card-value" id="kpi-conv" style="color:#f59e0b">—%</div><div class="card-sub">Lead → Inscrito</div></div>
+          </div>
+          <div class="section-title" style="margin-top:8px;">Ingresar datos por negocio</div>
+          <div class="cards-row col4">
+            <div class="card"><div class="card-label" style="color:var(--fit);">🏋️ Oasis Fit</div><input type="number" id="c-fit-leads" placeholder="Leads" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white);font-family:'Syne',sans-serif;font-size:24px;font-weight:700;outline:none;width:100%;padding:4px 0;margin:4px 0;"><input type="number" id="c-fit-inscritos" placeholder="Inscritos" style="background:transparent;border:none;color:var(--white3);font-size:13px;outline:none;width:100%;"><input type="number" id="c-fit-gasto" placeholder="Gasto ads $" style="background:transparent;border:none;color:var(--white3);font-size:12px;outline:none;width:100%;margin-top:4px;"></div>
+            <div class="card"><div class="card-label" style="color:var(--fisio);">🦴 Fisioterapia</div><input type="number" id="c-fisio-leads" placeholder="Leads" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white);font-family:'Syne',sans-serif;font-size:24px;font-weight:700;outline:none;width:100%;padding:4px 0;margin:4px 0;"><input type="number" id="c-fisio-inscritos" placeholder="Inscritos" style="background:transparent;border:none;color:var(--white3);font-size:13px;outline:none;width:100%;"><input type="number" id="c-fisio-gasto" placeholder="Gasto ads $" style="background:transparent;border:none;color:var(--white3);font-size:12px;outline:none;width:100%;margin-top:4px;"></div>
+            <div class="card"><div class="card-label" style="color:var(--club);">🏊 Club Natación</div><input type="number" id="c-club-leads" placeholder="Leads" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white);font-family:'Syne',sans-serif;font-size:24px;font-weight:700;outline:none;width:100%;padding:4px 0;margin:4px 0;"><input type="number" id="c-club-inscritos" placeholder="Inscritos" style="background:transparent;border:none;color:var(--white3);font-size:13px;outline:none;width:100%;"><input type="number" id="c-club-gasto" placeholder="Gasto ads $" style="background:transparent;border:none;color:var(--white3);font-size:12px;outline:none;width:100%;margin-top:4px;"></div>
+            <div class="card"><div class="card-label" style="color:var(--estudio);">🧘 Oasis Estudio</div><input type="number" id="c-estudio-leads" placeholder="Leads" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white);font-family:'Syne',sans-serif;font-size:24px;font-weight:700;outline:none;width:100%;padding:4px 0;margin:4px 0;"><input type="number" id="c-estudio-inscritos" placeholder="Inscritos" style="background:transparent;border:none;color:var(--white3);font-size:13px;outline:none;width:100%;"><input type="number" id="c-estudio-gasto" placeholder="Gasto ads $" style="background:transparent;border:none;color:var(--white3);font-size:12px;outline:none;width:100%;margin-top:4px;"></div>
+          </div>
+          <div style="margin-bottom:24px;"><button class="btn btn-blue" onclick="calcularKPIs()">⚡ Calcular KPIs</button></div>
+
+          <!-- Mini organigrama de bienvenida -->
+          <div class="section-title">Acceso rápido a pilares</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+            <div onclick="goTo('contenido')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">📱</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">CONTENIDO</div></div>
+            <div onclick="goTo('ads')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">📣</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">ADS META</div></div>
+            <div onclick="goTo('aquamundo')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">🌊</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">AQUAMUNDO</div></div>
+            <div onclick="goTo('eventos')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">🎯</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">EVENTOS</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div onclick="goTo('reporte')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">📊</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">REPORTE</div></div>
+            <div onclick="goTo('sistemas')" style="background:var(--black3);border:1px solid var(--border);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:22px;margin-bottom:6px;">⚙️</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;">SISTEMAS</div></div>
+            <div onclick="goHome()" style="background:var(--black3);border:1px solid rgba(37,99,235,0.2);border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue2)'" onmouseout="this.style.borderColor='rgba(37,99,235,0.2)'"><div style="font-size:22px;margin-bottom:6px;">🏠</div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--blue2);">ORGANIGRAMA</div></div>
+          </div>
+        </div>
+
+        <!-- Panel: Metas -->
+        <div id="central-metas" class="central-panel" style="display:none;">
+          <div class="section-title">Metas semanales & mensuales</div>
+          <div class="card">
+            <div id="metas-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <button class="btn btn-ghost" style="margin-top:16px;" onclick="openModal('modal-meta')">+ Agregar meta</button>
+          </div>
+        </div>
+
+        <!-- Panel: Reunión -->
+        <div id="central-reunion" class="central-panel" style="display:none;">
+          <div class="section-title">☑️ Checklist — Reunión semanal de marketing</div>
+          <div class="cards-row col2">
+            <div class="card">
+              <div id="reunion-checklist"></div>
+              <button class="btn btn-ghost" style="margin-top:12px;" onclick="resetReunion()">↺ Resetear para nueva semana</button>
+            </div>
+            <div class="card">
+              <div class="card-label">Notas de la reunión</div>
+              <textarea id="reunion-notas" rows="10" placeholder="Decisiones tomadas, cuellos de botella identificados, próximas acciones..." style="width:100%;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:'Inter',sans-serif;font-size:13px;outline:none;resize:vertical;line-height:1.6;"></textarea>
+              <button class="btn btn-blue" style="margin-top:10px;" onclick="saveReunionNotas()">💾 Guardar notas</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     REPORTE & ANÁLISIS
+══════════════════════════════════════ -->
+<div id="screen-reporte" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">📊</span>
+      <div class="topbar-title">REPORTE & ANÁLISIS ESTRATÉGICO</div>
+    </div>
+    <div class="inner-body">
+      <div class="negocio-selector" id="neg-sel-reporte">
+        <button class="neg-btn active" data-neg="todos" onclick="selectNeg('reporte','todos',this)" style="color:var(--white2);">Todos</button>
+        <button class="neg-btn" data-neg="oasis_fit" onclick="selectNeg('reporte','oasis_fit',this)"><span class="neg-dot"></span>Oasis Fit</button>
+        <button class="neg-btn" data-neg="fisioterapia" onclick="selectNeg('reporte','fisioterapia',this)"><span class="neg-dot"></span>Fisioterapia</button>
+        <button class="neg-btn" data-neg="club_natacion" onclick="selectNeg('reporte','club_natacion',this)"><span class="neg-dot"></span>Club Natación</button>
+        <button class="neg-btn" data-neg="oasis_estudio" onclick="selectNeg('reporte','oasis_estudio',this)"><span class="neg-dot"></span>Oasis Estudio</button>
+      </div>
+
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('reporte','comparativo')">Comparativo</button>
+        <button class="inner-tab" onclick="switchTab('reporte','decisiones')">Decisiones</button>
+        <button class="inner-tab" onclick="switchTab('reporte','escalamiento')">Escalamiento</button>
+      </div>
+
+      <div class="inner-panel active" id="reporte-comparativo">
+        <div class="section-title">Semana vs semana anterior</div>
+        <div class="cards-row col4" id="comp-cards"></div>
+        <div class="section-title" style="margin-top:8px;">Ingreso semanal por negocio</div>
+        <div class="card">
+          <div id="ingreso-bars" style="display:flex;flex-direction:column;gap:14px;"></div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;" id="ingreso-inputs"></div>
+          <button class="btn btn-blue" style="margin-top:12px;" onclick="saveIngresos()">💾 Guardar</button>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="reporte-decisiones">
+        <div class="section-title">Registro de decisiones estratégicas</div>
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Fecha</th><th>Negocio</th><th>Situación</th><th>Decisión</th><th>Resultado</th></tr></thead>
+            <tbody id="decisiones-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-decision')">+ Registrar decisión</button>
+      </div>
+
+      <div class="inner-panel" id="reporte-escalamiento">
+        <div class="section-title">¿Qué está funcionando? → Escalar</div>
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Contenido ganador</div>
+            <div id="escalamiento-contenido" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            <button class="btn btn-ghost" onclick="openModal('modal-escalamiento','contenido')">+ Agregar</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Creativo ganador en Ads</div>
+            <div id="escalamiento-ads" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            <button class="btn btn-ghost" onclick="openModal('modal-escalamiento','ads')">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SISTEMAS & PROCESOS
+══════════════════════════════════════ -->
+<div id="screen-sistemas" class="screen">
+  <div class="inner">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Inicio</button>
+      <span class="topbar-icon">⚙️</span>
+      <div class="topbar-title">SISTEMAS & PROCESOS</div>
+    </div>
+    <div class="inner-body">
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchTab('sistemas','procesos')">Procesos</button>
+        <button class="inner-tab" onclick="switchTab('sistemas','flujos')">Flujos</button>
+        <button class="inner-tab" onclick="switchTab('sistemas','estandares')">Estándares</button>
+        <button class="inner-tab" onclick="switchTab('sistemas','cuellos')">Cuellos de botella</button>
+      </div>
+
+      <div class="inner-panel active" id="sistemas-procesos">
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Proceso</th><th>Área</th><th>Responsable</th><th>Status</th><th></th></tr></thead>
+            <tbody id="procesos-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-proceso')">+ Documentar proceso</button>
+      </div>
+
+      <div class="inner-panel" id="sistemas-flujos">
+        <div id="flujos-list" style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;"></div>
+        <button class="btn btn-blue" onclick="openModal('modal-flujo')">+ Agregar flujo</button>
+      </div>
+
+      <div class="inner-panel" id="sistemas-estandares">
+        <div class="cards-row col2">
+          <div class="card">
+            <div class="card-label">Estándares de ejecución</div>
+            <div id="estandares-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+            <button class="btn btn-blue" onclick="openModal('modal-estandar')">+ Agregar estándar</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Horario de trabajo semanal</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--blue2);"></div><div><div style="font-weight:600;color:var(--white);">Lunes</div><div style="color:var(--white3);">Edición contenido restante · Terminar planeación</div></div></div>
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--blue2);"></div><div><div style="font-weight:600;color:var(--white);">Martes</div><div style="color:var(--white3);">Publicar videos testimonios · Edición de contenido</div></div></div>
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--fit);"></div><div><div style="font-weight:600;color:var(--white);">Miércoles</div><div style="color:var(--white3);">Grabación (Kineva + Estudio) · 6 videos · Gestionar Ads</div></div></div>
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--club);"></div><div><div style="font-weight:600;color:var(--white);">Jueves</div><div style="color:var(--white3);">Publicar videos educativos · Editar · Estudio guiones</div></div></div>
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--club);"></div><div><div style="font-weight:600;color:var(--white);">Viernes</div><div style="color:var(--white3);">Publicar videos divertidos · Reunión Oasis · Guiones</div></div></div>
+              <div class="list-item" style="padding:8px 0;"><div class="list-dot" style="background:var(--fit);"></div><div><div style="font-weight:600;color:var(--white);">Sábado</div><div style="color:var(--white3);">Grabación (Club + Fit) · 6 videos</div></div></div>
+              <div class="list-item" style="padding:8px 0;border-bottom:none;"><div class="list-dot" style="background:var(--estudio);"></div><div><div style="font-weight:600;color:var(--white);">Domingo</div><div style="color:var(--white3);">Planeación semana siguiente · Edición testimonios</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-panel" id="sistemas-cuellos">
+        <div class="section-title">Cuellos de botella identificados</div>
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+          <table class="data-table">
+            <thead><tr><th>Área</th><th>Problema</th><th>Solución aplicada</th><th>Estado</th></tr></thead>
+            <tbody id="cuellos-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('modal-cuello')">+ Registrar cuello de botella</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALES
+══════════════════════════════════════ -->
+<!-- Video -->
+<div class="modal-overlay" id="modal-video">
+  <div class="modal"><h3>Agregar Video</h3>
+    <div class="field"><label>Tipo</label><select id="mv-tipo"><option value="valor">💎 Valor</option><option value="divertido">😂 Divertido</option><option value="testimonio">⭐ Testimonio</option></select></div>
+    <div class="field"><label>Título</label><input type="text" id="mv-titulo" placeholder="Título del video"></div>
+    <div class="field"><label>Estado</label><select id="mv-estado"><option value="pendiente">🔵 Pendiente</option><option value="grabado">🟡 Grabado</option><option value="editado">🟠 Editado</option><option value="publicado">🟢 Publicado</option></select></div>
+    <div class="field"><label>Fecha publicación</label><input type="date" id="mv-fecha"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-video')">Cancelar</button><button class="btn btn-blue" onclick="saveVideo()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Creativo -->
+<div class="modal-overlay" id="modal-creativo">
+  <div class="modal"><h3>Agregar Creativo</h3>
+    <div class="field"><label>Nombre del creativo</label><input type="text" id="mc-nombre" placeholder="Ej: Video testimonio mamá"></div>
+    <div class="field"><label>Tipo</label><select id="mc-tipo"><option>Video</option><option>Imagen</option><option>Carrusel</option></select></div>
+    <div class="field"><label>CTR %</label><input type="number" id="mc-ctr" placeholder="0.0"></div>
+    <div class="field"><label>CPL $</label><input type="number" id="mc-cpl" placeholder="0.00"></div>
+    <div class="field"><label>Estado</label><select id="mc-estado"><option value="activo">🟢 Activo</option><option value="pausado">🟡 Pausado</option><option value="ganador">⭐ Ganador</option></select></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-creativo')">Cancelar</button><button class="btn btn-blue" onclick="saveCreativo()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Evento -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal"><h3>Nuevo Evento</h3>
+    <div class="field"><label>Nombre del evento</label><input type="text" id="me-nombre" placeholder="Ej: Mini Olimpiadas"></div>
+    <div class="field"><label>Tipo</label><select id="me-tipo"><option>Mini Olimpiadas</option><option>Evento temático</option><option>Competencia interna</option><option>Otro</option></select></div>
+    <div class="field"><label>Fecha</label><input type="date" id="me-fecha"></div>
+    <div class="field"><label>Estado</label><select id="me-estado"><option value="planeando">📋 Planeando</option><option value="confirmado">✅ Confirmado</option><option value="realizado">🏁 Realizado</option></select></div>
+    <div class="field"><label>Leads estimados</label><input type="number" id="me-leads" placeholder="0"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-evento')">Cancelar</button><button class="btn btn-blue" onclick="saveEvento()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Meta -->
+<div class="modal-overlay" id="modal-meta">
+  <div class="modal"><h3>Agregar Meta</h3>
+    <div class="field"><label>Negocio</label><select id="mm-neg"><option value="oasis_fit">Oasis Fit</option><option value="fisioterapia">Fisioterapia</option><option value="club_natacion">Club Natación</option><option value="oasis_estudio">Oasis Estudio</option><option value="general">General</option></select></div>
+    <div class="field"><label>Métrica</label><input type="text" id="mm-metrica" placeholder="Ej: Leads, Inscritos, Ingresos"></div>
+    <div class="field"><label>Meta semanal</label><input type="number" id="mm-semanal" placeholder="0"></div>
+    <div class="field"><label>Meta mensual</label><input type="number" id="mm-mensual" placeholder="0"></div>
+    <div class="field"><label>Actual</label><input type="number" id="mm-actual" placeholder="0"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-meta')">Cancelar</button><button class="btn btn-blue" onclick="saveMeta()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Decisión -->
+<div class="modal-overlay" id="modal-decision">
+  <div class="modal"><h3>Registrar Decisión</h3>
+    <div class="field"><label>Negocio</label><select id="md-neg"><option>Oasis Fit</option><option>Fisioterapia</option><option>Club Natación</option><option>Oasis Estudio</option><option>General</option></select></div>
+    <div class="field"><label>Situación / Problema</label><textarea id="md-situacion" rows="2" placeholder="¿Qué pasó?"></textarea></div>
+    <div class="field"><label>Decisión tomada</label><textarea id="md-decision" rows="2" placeholder="¿Qué decidiste hacer?"></textarea></div>
+    <div class="field"><label>Resultado esperado</label><input type="text" id="md-resultado" placeholder="¿Qué esperas que pase?"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-decision')">Cancelar</button><button class="btn btn-blue" onclick="saveDecision()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Proceso -->
+<div class="modal-overlay" id="modal-proceso">
+  <div class="modal"><h3>Documentar Proceso</h3>
+    <div class="field"><label>Nombre del proceso</label><input type="text" id="mp-nombre" placeholder="Ej: Flujo de publicación semanal"></div>
+    <div class="field"><label>Área</label><select id="mp-area"><option>Contenido orgánico</option><option>Ads Meta</option><option>Aquamundo</option><option>Eventos & RP</option><option>General</option></select></div>
+    <div class="field"><label>Responsable</label><input type="text" id="mp-responsable" placeholder="Genaro / Equipo"></div>
+    <div class="field"><label>Descripción del proceso</label><textarea id="mp-desc" rows="4" placeholder="Paso a paso..."></textarea></div>
+    <div class="field"><label>Status</label><select id="mp-status"><option value="borrador">📝 Borrador</option><option value="listo">✅ Listo</option><option value="actualizar">🔄 Necesita actualización</option></select></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-proceso')">Cancelar</button><button class="btn btn-blue" onclick="saveProceso()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Cuello de botella -->
+<div class="modal-overlay" id="modal-cuello">
+  <div class="modal"><h3>Cuello de Botella</h3>
+    <div class="field"><label>Área</label><input type="text" id="mc2-area" placeholder="Ej: Edición de videos"></div>
+    <div class="field"><label>Problema identificado</label><textarea id="mc2-problema" rows="2" placeholder="Descripción del cuello de botella"></textarea></div>
+    <div class="field"><label>Solución aplicada</label><textarea id="mc2-solucion" rows="2" placeholder="¿Qué hiciste para resolverlo?"></textarea></div>
+    <div class="field"><label>Estado</label><select id="mc2-estado"><option value="abierto">🔴 Abierto</option><option value="proceso">🟡 En proceso</option><option value="resuelto">🟢 Resuelto</option></select></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-cuello')">Cancelar</button><button class="btn btn-blue" onclick="saveCuello()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Alianza -->
+<div class="modal-overlay" id="modal-alianza">
+  <div class="modal"><h3>Agregar Alianza</h3>
+    <div class="field"><label>Nombre / Empresa</label><input type="text" id="ma-nombre" placeholder="Ej: Escuela Primaria Benito Juárez"></div>
+    <div class="field"><label>Tipo</label><select id="ma-tipo"><option>Escuela</option><option>Empresa local</option><option>Clínica</option><option>Otro</option></select></div>
+    <div class="field"><label>Contacto</label><input type="text" id="ma-contacto" placeholder="Nombre del contacto"></div>
+    <div class="field"><label>Acuerdo / Beneficio</label><textarea id="ma-acuerdo" rows="2" placeholder="¿Qué acordaron?"></textarea></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-alianza')">Cancelar</button><button class="btn btn-blue" onclick="saveAlianza()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Lead evento -->
+<div class="modal-overlay" id="modal-lead-evento">
+  <div class="modal"><h3>Registrar Lead</h3>
+    <div class="field"><label>Nombre</label><input type="text" id="ml-nombre" placeholder="Nombre completo"></div>
+    <div class="field"><label>Teléfono</label><input type="tel" id="ml-tel" placeholder="+52..."></div>
+    <div class="field"><label>Negocio de interés</label><select id="ml-neg"><option>Oasis Fit</option><option>Fisioterapia</option><option>Club Natación</option><option>Oasis Estudio</option></select></div>
+    <div class="field"><label>Evento de origen</label><input type="text" id="ml-evento" placeholder="Nombre del evento"></div>
+    <div class="field"><label>Estado</label><select id="ml-estado"><option value="nuevo">🔵 Nuevo</option><option value="contactado">🟡 Contactado</option><option value="inscrito">🟢 Inscrito</option><option value="perdido">🔴 Perdido</option></select></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-lead-evento')">Cancelar</button><button class="btn btn-blue" onclick="saveLeadEvento()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Personaje Aquamundo -->
+<div class="modal-overlay" id="modal-personaje">
+  <div class="modal"><h3>Agregar Personaje</h3>
+    <div class="field"><label>Nombre del personaje</label><input type="text" id="mp2-nombre" placeholder="Ej: Nemo el valiente"></div>
+    <div class="field"><label>Descripción</label><textarea id="mp2-desc" rows="2" placeholder="¿Quién es y qué representa?"></textarea></div>
+    <div class="field"><label>Valor que representa</label><input type="text" id="mp2-valor" placeholder="Perseverancia, alegría..."></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-personaje')">Cancelar</button><button class="btn btn-blue" onclick="savePersonaje()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Seguimiento post-evento -->
+<div class="modal-overlay" id="modal-seguimiento">
+  <div class="modal"><h3>Seguimiento Post-evento</h3>
+    <div class="field"><label>Lead / Contacto</label><input type="text" id="ms-nombre" placeholder="Nombre"></div>
+    <div class="field"><label>Evento de origen</label><input type="text" id="ms-evento" placeholder="Mini Olimpiadas..."></div>
+    <div class="field"><label>Notas del contacto</label><textarea id="ms-notas" rows="3" placeholder="¿Qué platicaron? ¿Qué objeciones tiene?"></textarea></div>
+    <div class="field"><label>Próxima acción</label><input type="text" id="ms-accion" placeholder="Llamar el viernes, enviar info..."></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-seguimiento')">Cancelar</button><button class="btn btn-blue" onclick="saveSeguimiento()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<button class="chat-fab" onclick="toggleChat()" id="chat-fab">🤖</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div>
+      <div class="chat-head-title">OASIS AI</div>
+      <div class="chat-head-sub">Tu asistente de marketing</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" placeholder="Pregunta algo..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">↑</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════
+const S={
+  get:(k)=>{try{return JSON.parse(localStorage.getItem('oasis_gd_'+k))||[];}catch{return [];}},
+  getObj:(k)=>{try{return JSON.parse(localStorage.getItem('oasis_gd_'+k))||{};}catch{return {};}},
+  set:(k,v)=>localStorage.setItem('oasis_gd_'+k,JSON.stringify(v))
+};
+
+let activeNeg={contenido:'oasis_fit',ads:'oasis_fit',reporte:'todos'};
+let activeGuionTipo='valor';
+let currentEscalamientoType='contenido';
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function goTo(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  window.scrollTo(0,0);
+  if(screen==='contenido') renderContenido();
+  if(screen==='ads') renderAds();
+  if(screen==='central'){
+    document.getElementById('central-date').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+    // show first panel by default
+    switchCentral('kpis', document.querySelector('.central-nav-btn'));
+  }
+  if(screen==='reporte') renderReporte();
+  if(screen==='sistemas') renderSistemas();
+  if(screen==='aquamundo') renderAquamundo();
+  if(screen==='eventos') renderEventos();
+}
+function goHome(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-home').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function selectNeg(area,neg,btn){
+  activeNeg[area]=neg;
+  const container=document.getElementById('neg-sel-'+area);
+  if(container) container.querySelectorAll('.neg-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(area==='contenido') renderContenido();
+  if(area==='ads') renderAds();
+  if(area==='reporte') renderReporte();
+}
+
+function switchTab(area,tab){
+  const panels=document.querySelectorAll(`[id^="${area}-"]`);
+  panels.forEach(p=>{if(p.classList.contains('inner-panel')) p.classList.remove('active');});
+  const target=document.getElementById(`${area}-${tab}`);
+  if(target) target.classList.add('active');
+  const tabBtns=document.querySelectorAll(`#screen-${area} .inner-tab`);
+  tabBtns.forEach(b=>{b.classList.remove('active');if(b.getAttribute('onclick')?.includes(`'${tab}'`)) b.classList.add('active');});
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function esc(s){if(!s) return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+const NEGNAMES={oasis_fit:'🏋️ Oasis Fit',fisioterapia:'🦴 Fisioterapia',club_natacion:'🏊 Club Natación',oasis_estudio:'🧘 Oasis Estudio'};
+const NEGCOLORS={oasis_fit:'var(--fit)',fisioterapia:'var(--fisio)',club_natacion:'var(--club)',oasis_estudio:'var(--estudio)'};
+const ESTADO_ICONS={pendiente:'🔵',grabado:'🟡',editado:'🟠',publicado:'🟢',activa:'🟢',pausada:'🟡',borrador:'⚪',planeando:'📋',confirmado:'✅',realizado:'🏁',nuevo:'🔵',contactado:'🟡',inscrito:'🟢',perdido:'🔴',listo:'✅',actualizar:'🔄',abierto:'🔴',proceso:'🟡',resuelto:'🟢'};
+
+// ═══════════════════════════════════════════
+// CONTENIDO ORGÁNICO
+// ═══════════════════════════════════════════
+function renderContenido(){
+  const neg=activeNeg.contenido;
+  const videos=S.get('videos_'+neg);
+  const tipos={valor:0,divertido:0,testimonio:0};
+  const pub=videos.filter(v=>v.estado==='publicado').length;
+  videos.forEach(v=>{if(tipos[v.tipo]!==undefined) tipos[v.tipo]++;});
+
+  document.getElementById('cont-stats').innerHTML=`
+    <div class="card"><div class="card-label">💎 Valor</div><div class="card-value" style="color:var(--blue2)">${tipos.valor}</div><div class="card-sub">videos</div></div>
+    <div class="card"><div class="card-label">😂 Divertido</div><div class="card-value" style="color:var(--fit)">${tipos.divertido}</div><div class="card-sub">videos</div></div>
+    <div class="card"><div class="card-label">⭐ Testimonio</div><div class="card-value" style="color:var(--club)">${tipos.testimonio}</div><div class="card-sub">videos</div></div>
+  `;
+
+  const tbody=document.getElementById('cont-tbody');
+  if(!videos.length){tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--white3);">Sin videos registrados</td></tr>`;return;}
+  tbody.innerHTML=videos.map(v=>`<tr>
+    <td><span class="badge b-blue">${v.tipo}</span></td>
+    <td style="color:var(--white)">${esc(v.titulo)}</td>
+    <td>${ESTADO_ICONS[v.estado]||''} ${v.estado}</td>
+    <td style="color:var(--white3);font-size:11px;">${v.fecha||'—'}</td>
+    <td><button onclick="deleteItem('videos_'+activeNeg.contenido,'${v.id}',renderContenido)" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:12px;">✕</button></td>
+  </tr>`).join('');
+
+  // Checklist
+  const checks=S.get('checks_contenido');
+  renderChecklist('cont-checklist-list',checks,'contenido');
+
+  // Freq bars
+  const negs=[{id:'oasis_fit',name:'Oasis Fit',color:'var(--fit)'},{id:'fisioterapia',name:'Fisioterapia',color:'var(--fisio)'},{id:'club_natacion',name:'Club Natación',color:'var(--club)'},{id:'oasis_estudio',name:'Oasis Estudio',color:'var(--estudio)'}];
+  document.getElementById('freq-bars').innerHTML=negs.map(n=>{
+    const vs=S.get('videos_'+n.id);const pct=Math.min(Math.round((vs.length/3)*100),100);
+    return `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:${n.color}">${n.name}</span><span style="color:var(--white3)">${vs.length}/3</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%;background:${n.color};"></div></div></div>`;
+  }).join('');
+
+  // Guion
+  loadGuion(neg,activeGuionTipo);
+}
+
+function saveVideo(){
+  const neg=activeNeg.contenido;
+  const videos=S.get('videos_'+neg);
+  videos.push({id:'v_'+Date.now(),tipo:document.getElementById('mv-tipo').value,titulo:document.getElementById('mv-titulo').value,estado:document.getElementById('mv-estado').value,fecha:document.getElementById('mv-fecha').value});
+  S.set('videos_'+neg,videos);closeModal('modal-video');renderContenido();toast('✅ Video guardado');
+}
+
+function selectGuionTipo(btn,tipo){
+  activeGuionTipo=tipo;
+  document.querySelectorAll('#guion-tipo-selector .btn').forEach(b=>{b.style.borderColor='';b.style.color='';});
+  const cols={valor:'var(--blue2)',divertido:'var(--fit)',testimonio:'var(--club)'};
+  btn.style.borderColor=cols[tipo];btn.style.color=cols[tipo];
+  loadGuion(activeNeg.contenido,tipo);
+}
+
+function loadGuion(neg,tipo){
+  const key=`guion_${neg}_${tipo}`;const g=S.getObj(key);
+  document.getElementById('g-titulo').value=g.titulo||'';
+  document.getElementById('g-hook').value=g.hook||'';
+  document.getElementById('g-idea').value=g.idea||'';
+  document.getElementById('g-guion').value=g.guion||'';
+  renderGuionLinks(neg,tipo);
+}
+
+function saveGuion(){
+  const neg=activeNeg.contenido;const tipo=activeGuionTipo;
+  const key=`guion_${neg}_${tipo}`;const g=S.getObj(key);
+  g.titulo=document.getElementById('g-titulo').value;
+  g.hook=document.getElementById('g-hook').value;
+  g.idea=document.getElementById('g-idea').value;
+  g.guion=document.getElementById('g-guion').value;
+  S.set(key,g);toast('✅ Guion guardado');
+}
+
+function addGuionLink(){
+  const neg=activeNeg.contenido;const tipo=activeGuionTipo;
+  const url=document.getElementById('g-link-url').value.trim();if(!url){toast('⚠️ Ingresa URL');return;}
+  const nota=document.getElementById('g-link-nota').value.trim();
+  const key=`guion_${neg}_${tipo}`;const g=S.getObj(key);
+  if(!g.links) g.links=[];
+  g.links.push({url,nota,id:'l_'+Date.now()});
+  S.set(key,g);document.getElementById('g-link-url').value='';document.getElementById('g-link-nota').value='';
+  renderGuionLinks(neg,tipo);toast('✅ Link agregado');
+}
+
+function renderGuionLinks(neg,tipo){
+  const key=`guion_${neg}_${tipo}`;const g=S.getObj(key);
+  const list=document.getElementById('g-links-list');if(!list) return;
+  if(!g.links||!g.links.length){list.innerHTML=`<div style="font-size:12px;color:var(--white3);text-align:center;padding:20px;">Sin links aún</div>`;return;}
+  list.innerHTML=g.links.map((l,i)=>`<div style="display:flex;gap:8px;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;">
+    <div style="flex:1;min-width:0;"><a href="${esc(l.url)}" target="_blank" style="font-size:11px;color:var(--blue2);word-break:break-all;text-decoration:none;">${esc(l.url)}</a>${l.nota?`<div style="font-size:11px;color:var(--white3);margin-top:3px;">${esc(l.nota)}</div>`:''}</div>
+    <button onclick="deleteGuionLink('${neg}','${tipo}',${i})" style="background:none;border:none;color:var(--white3);cursor:pointer;">✕</button>
+  </div>`).join('');
+}
+
+function deleteGuionLink(neg,tipo,idx){
+  const key=`guion_${neg}_${tipo}`;const g=S.getObj(key);
+  g.links.splice(idx,1);S.set(key,g);renderGuionLinks(neg,tipo);
+}
+
+// ═══════════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════════
+function renderChecklist(containerId,items,area){
+  const el=document.getElementById(containerId);if(!el) return;
+  if(!items.length){el.innerHTML=`<div style="font-size:12px;color:var(--white3);padding:12px 0;">Sin tareas. Agrega una abajo.</div>`;return;}
+  el.innerHTML=items.map(item=>`<div class="check-item${item.done?' done':''}" onclick="toggleCheck('${area}','${item.id}')">
+    <input type="checkbox" ${item.done?'checked':''} onclick="toggleCheck('${area}','${item.id}')">
+    <label>${esc(item.text)}</label>
+    <button onclick="deleteCheckItem('${area}','${item.id}');event.stopPropagation();" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:12px;padding:0 4px;">✕</button>
+  </div>`).join('');
+}
+
+function addCheck(area){
+  const input=document.getElementById('new-check-input');const text=input.value.trim();if(!text) return;
+  const items=S.get('checks_'+area);items.push({id:'c_'+Date.now(),text,done:false});
+  S.set('checks_'+area,items);input.value='';renderChecklist('cont-checklist-list',items,area);
+}
+
+function toggleCheck(area,id){
+  const items=S.get('checks_'+area);const item=items.find(x=>x.id===id);if(item) item.done=!item.done;
+  S.set('checks_'+area,items);renderChecklist('cont-checklist-list',items,area);
+}
+
+function deleteCheckItem(area,id){
+  let items=S.get('checks_'+area);items=items.filter(x=>x.id!==id);
+  S.set('checks_'+area,items);renderChecklist('cont-checklist-list',items,area);
+}
+
+// ═══════════════════════════════════════════
+// ADS META
+// ═══════════════════════════════════════════
+function renderAds(){
+  const neg=activeNeg.ads;
+  const m=S.getObj('ads_metricas_'+neg);
+  // CPL delta
+  const cplDelta=m.cpl&&m.cplPrev?((m.cpl-m.cplPrev)/m.cplPrev*100).toFixed(1):null;
+  const gastoDelta=m.gasto&&m.gastoPrev?((m.gasto-m.gastoPrev)/m.gastoPrev*100).toFixed(1):null;
+  const deltaHtml=(val,invert=false)=>{if(!val) return '';const good=invert?(parseFloat(val)<0):(parseFloat(val)>0);return `<span style="font-size:11px;color:${good?'#10b981':'var(--red)'};">${parseFloat(val)>0?'↑':'↓'} ${Math.abs(val)}% vs sem. ant.</span>`;};
+  document.getElementById('ads-kpis').innerHTML=`
+    <div class="card"><div class="card-label">CPL — Costo por lead</div><div class="card-value" style="color:var(--blue2)">$${m.cpl||'—'}</div><div class="card-sub">${deltaHtml(cplDelta,true)||'vs semana anterior'}</div></div>
+    <div class="card"><div class="card-label">% Conversión</div><div class="card-value" style="color:var(--club)">${m.conv||'—'}%</div><div class="card-sub">leads → inscritos</div></div>
+    <div class="card"><div class="card-label">Gasto total</div><div class="card-value" style="color:var(--red)">$${m.gasto||'—'}</div><div class="card-sub">${deltaHtml(gastoDelta,true)||'vs semana anterior'}</div></div>
+  `;
+  // Campaign
+  const c=S.getObj('ads_campaign_'+neg);
+  if(c.objetivo) document.getElementById('ads-objetivo').value=c.objetivo;
+  if(c.estado) document.getElementById('ads-estado').value=c.estado;
+  if(c.presupuesto) document.getElementById('ads-presupuesto').value=c.presupuesto;
+  if(c.segmentacion) document.getElementById('ads-segmentacion').value=c.segmentacion;
+  if(c.fecha) document.getElementById('ads-fecha').value=c.fecha;
+  if(c.notas) document.getElementById('ads-notas').value=c.notas;
+  // Creativos
+  renderCreativos();
+  // Métricas form
+  if(m.cpl) document.getElementById('m-cpl').value=m.cpl;
+  if(m.conv) document.getElementById('m-conv').value=m.conv;
+  if(m.gasto) document.getElementById('m-gasto').value=m.gasto;
+  if(m.leads) document.getElementById('m-leads').value=m.leads;
+  if(m.cplPrev) document.getElementById('m-cpl-prev').value=m.cplPrev;
+  if(m.gastoPrev) document.getElementById('m-gasto-prev').value=m.gastoPrev;
+  document.getElementById('ads-metricas-cards').innerHTML=`
+    <div class="card"><div class="card-label">CPL esta semana</div><div class="card-value" style="color:var(--blue2)">$${m.cpl||'—'}</div><div class="card-sub" style="color:var(--white3)">Ant: $${m.cplPrev||'—'}</div></div>
+    <div class="card"><div class="card-label">% Conversión</div><div class="card-value" style="color:var(--club)">${m.conv||'—'}%</div><div class="card-sub">${m.leads||0} leads</div></div>
+    <div class="card"><div class="card-label">Gasto total</div><div class="card-value" style="color:var(--red)">$${m.gasto||'—'}</div><div class="card-sub" style="color:var(--white3)">Ant: $${m.gastoPrev||'—'}</div></div>
+  `;
+  // Reporte historial
+  const reportes=S.get('ads_reportes_'+neg);
+  document.getElementById('reportes-historial').innerHTML=reportes.length?reportes.slice(-5).reverse().map(r=>`<div class="list-item">
+    <div class="list-dot dot-blue"></div>
+    <div class="list-item-main"><div class="list-item-title">${esc(r.fecha)}</div><div class="list-item-sub">Leads: ${esc(r.leads)} · Gasto: $${esc(r.gasto)} · ${esc(r.creativo)}</div><div style="font-size:11px;color:var(--white3);margin-top:3px;">${esc(r.decision)}</div></div>
+  </div>`).join(''):`<div class="empty"><p>Sin reportes aún</p></div>`;
+}
+
+function saveAdsCampaign(){
+  const neg=activeNeg.ads;
+  S.set('ads_campaign_'+neg,{objetivo:document.getElementById('ads-objetivo').value,estado:document.getElementById('ads-estado').value,presupuesto:document.getElementById('ads-presupuesto').value,segmentacion:document.getElementById('ads-segmentacion').value,fecha:document.getElementById('ads-fecha').value,notas:document.getElementById('ads-notas').value});
+  renderAds();toast('✅ Campaña guardada');
+}
+
+function renderCreativos(){
+  const neg=activeNeg.ads;const creativos=S.get('creativos_'+neg);
+  const tbody=document.getElementById('creativos-tbody');
+  if(!creativos.length){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--white3);">Sin creativos</td></tr>`;return;}
+  tbody.innerHTML=creativos.map(c=>`<tr>
+    <td style="color:var(--white)">${esc(c.nombre)}</td>
+    <td style="color:var(--white3)">${esc(c.tipo)}</td>
+    <td>${c.ctr?c.ctr+'%':'—'}</td>
+    <td>${c.cpl?'$'+c.cpl:'—'}</td>
+    <td>${ESTADO_ICONS[c.estado]||''} ${c.estado}</td>
+    <td><button onclick="deleteItem('creativos_${neg}','${c.id}',renderCreativos)" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:12px;">✕</button></td>
+  </tr>`).join('');
+}
+
+function saveCreativo(){
+  const neg=activeNeg.ads;const items=S.get('creativos_'+neg);
+  items.push({id:'cr_'+Date.now(),nombre:document.getElementById('mc-nombre').value,tipo:document.getElementById('mc-tipo').value,ctr:document.getElementById('mc-ctr').value,cpl:document.getElementById('mc-cpl').value,estado:document.getElementById('mc-estado').value});
+  S.set('creativos_'+neg,items);closeModal('modal-creativo');renderCreativos();toast('✅ Creativo guardado');
+}
+
+function saveMetricas(){
+  const neg=activeNeg.ads;
+  S.set('ads_metricas_'+neg,{cpl:document.getElementById('m-cpl').value,conv:document.getElementById('m-conv').value,gasto:document.getElementById('m-gasto').value,leads:document.getElementById('m-leads').value,cplPrev:document.getElementById('m-cpl-prev').value,gastoPrev:document.getElementById('m-gasto-prev').value});
+  renderAds();toast('✅ Métricas guardadas');
+}
+
+function saveReporte(){
+  const neg=activeNeg.ads;const items=S.get('ads_reportes_'+neg);
+  items.push({id:'r_'+Date.now(),fecha:new Date().toLocaleDateString('es-MX'),leads:document.getElementById('r-leads').value,gasto:document.getElementById('r-gasto').value,creativo:document.getElementById('r-creativo').value,decision:document.getElementById('r-decision').value});
+  S.set('ads_reportes_'+neg,items);renderAds();toast('✅ Reporte guardado');
+}
+
+// ═══════════════════════════════════════════
+// AQUAMUNDO
+// ═══════════════════════════════════════════
+function renderAquamundo(){
+  const personajes=S.get('aq_personajes');
+  document.getElementById('personajes-list').innerHTML=personajes.length?personajes.map(p=>`<div class="list-item">
+    <div class="list-dot" style="background:var(--club)"></div>
+    <div class="list-item-main"><div class="list-item-title">${esc(p.nombre)}</div><div class="list-item-sub">${esc(p.valor)} · ${esc(p.desc)}</div></div>
+  </div>`).join(''):`<div style="font-size:12px;color:var(--white3);padding:12px 0;">Sin personajes aún</div>`;
+
+  const u=S.getObj('aq_universo');
+  if(u.historia) document.getElementById('aq-historia').value=u.historia;
+  if(u.valores) document.getElementById('aq-valores').value=u.valores;
+
+  const vids=S.get('aq_videos');
+  const tbody=document.getElementById('aq-videos-tbody');
+  tbody.innerHTML=vids.length?vids.map(v=>`<tr><td style="color:var(--white)">${esc(v.titulo)}</td><td style="color:var(--white3)">${esc(v.personaje)}</td><td>${ESTADO_ICONS[v.estado]||''} ${v.estado}</td><td>${esc(v.integracion)}</td><td><button onclick="deleteItem('aq_videos','${v.id}',renderAquamundo)" style="background:none;border:none;color:var(--white3);cursor:pointer;">✕</button></td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--white3);">Sin videos</td></tr>`;
+}
+
+function saveUniverso(){S.set('aq_universo',{historia:document.getElementById('aq-historia').value,valores:document.getElementById('aq-valores').value});toast('✅ Guardado');}
+function savePersonaje(){
+  const items=S.get('aq_personajes');
+  items.push({id:'p_'+Date.now(),nombre:document.getElementById('mp2-nombre').value,desc:document.getElementById('mp2-desc').value,valor:document.getElementById('mp2-valor').value});
+  S.set('aq_personajes',items);closeModal('modal-personaje');renderAquamundo();toast('✅ Personaje guardado');
+}
+function saveMedicion(){S.set('aq_medicion',{engagement:document.getElementById('aq-engagement').value,referidos:document.getElementById('aq-referidos').value,retencion:document.getElementById('aq-retencion').value});toast('✅ Métricas guardadas');}
+
+function addActivacion(tipo){
+  const text=prompt(`Nombre de ${tipo}:`);if(!text) return;
+  const items=S.get('act_'+tipo);items.push({id:'a_'+Date.now(),text});S.set('act_'+tipo,items);
+  renderActivaciones();
+}
+function renderActivaciones(){
+  ['diploma','sticker','experiencia'].forEach(tipo=>{
+    const items=S.get('act_'+tipo);
+    const el=document.getElementById(tipo+'s-list');if(!el) return;
+    el.innerHTML=items.map(i=>`<div style="font-size:12px;color:var(--white2);padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">${esc(i.text)}<button onclick="deleteItem('act_${tipo}','${i.id}',renderActivaciones)" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:11px;">✕</button></div>`).join('')||`<div style="font-size:11px;color:var(--white3);">Sin items</div>`;
+  });
+}
+
+// ═══════════════════════════════════════════
+// EVENTOS & RP
+// ═══════════════════════════════════════════
+function renderEventos(){
+  const eventos=S.get('eventos');
+  const tbody=document.getElementById('eventos-tbody');
+  tbody.innerHTML=eventos.length?eventos.map(e=>`<tr><td style="color:var(--white)">${esc(e.nombre)}</td><td style="color:var(--white3)">${esc(e.tipo)}</td><td style="font-size:12px;color:var(--white3);">${e.fecha||'—'}</td><td>${ESTADO_ICONS[e.estado]||''} ${e.estado}</td><td style="color:var(--blue2)">${e.leads||0}</td><td><button onclick="deleteItem('eventos','${e.id}',renderEventos)" style="background:none;border:none;color:var(--white3);cursor:pointer;">✕</button></td></tr>`).join(''):`<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--white3);">Sin eventos</td></tr>`;
+
+  const alianzas=S.get('alianzas');
+  document.getElementById('alianzas-list').innerHTML=alianzas.length?alianzas.map(a=>`<div class="list-item"><div class="list-dot dot-blue"></div><div class="list-item-main"><div class="list-item-title">${esc(a.nombre)} <span style="font-size:10px;color:var(--white3);">${esc(a.tipo)}</span></div><div class="list-item-sub">${esc(a.contacto)} · ${esc(a.acuerdo)}</div></div></div>`).join(''):`<div style="font-size:12px;color:var(--white3);">Sin alianzas</div>`;
+
+  const leads=S.get('leads_evento');
+  document.getElementById('leads-tbody').innerHTML=leads.length?leads.map(l=>`<tr><td style="color:var(--white)">${esc(l.nombre)}</td><td style="font-size:12px;color:var(--white3);">${esc(l.tel)}</td><td>${esc(l.neg)}</td><td style="font-size:11px;color:var(--white3);">${esc(l.evento)}</td><td>${ESTADO_ICONS[l.estado]||''} ${l.estado}</td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--white3);">Sin leads</td></tr>`;
+
+  const segs=S.get('seguimientos');
+  document.getElementById('seguimiento-list').innerHTML=segs.length?segs.map(s=>`<div class="list-item"><div class="list-dot dot-yellow"></div><div class="list-item-main"><div class="list-item-title">${esc(s.nombre)} — ${esc(s.evento)}</div><div class="list-item-sub">${esc(s.notas)}</div><div style="font-size:11px;color:var(--blue2);margin-top:3px;">→ ${esc(s.accion)}</div></div></div>`).join(''):`<div style="font-size:12px;color:var(--white3);">Sin seguimientos</div>`;
+}
+
+function saveEvento(){const items=S.get('eventos');items.push({id:'e_'+Date.now(),nombre:document.getElementById('me-nombre').value,tipo:document.getElementById('me-tipo').value,fecha:document.getElementById('me-fecha').value,estado:document.getElementById('me-estado').value,leads:document.getElementById('me-leads').value});S.set('eventos',items);closeModal('modal-evento');renderEventos();toast('✅ Evento guardado');}
+function saveAlianza(){const items=S.get('alianzas');items.push({id:'a_'+Date.now(),nombre:document.getElementById('ma-nombre').value,tipo:document.getElementById('ma-tipo').value,contacto:document.getElementById('ma-contacto').value,acuerdo:document.getElementById('ma-acuerdo').value});S.set('alianzas',items);closeModal('modal-alianza');renderEventos();toast('✅ Alianza guardada');}
+function saveLeadEvento(){const items=S.get('leads_evento');items.push({id:'l_'+Date.now(),nombre:document.getElementById('ml-nombre').value,tel:document.getElementById('ml-tel').value,neg:document.getElementById('ml-neg').value,evento:document.getElementById('ml-evento').value,estado:document.getElementById('ml-estado').value});S.set('leads_evento',items);closeModal('modal-lead-evento');renderEventos();toast('✅ Lead registrado');}
+function saveSeguimiento(){const items=S.get('seguimientos');items.push({id:'s_'+Date.now(),nombre:document.getElementById('ms-nombre').value,evento:document.getElementById('ms-evento').value,notas:document.getElementById('ms-notas').value,accion:document.getElementById('ms-accion').value});S.set('seguimientos',items);closeModal('modal-seguimiento');renderEventos();toast('✅ Seguimiento guardado');}
+function saveOferta(){S.set('oferta_evento',{desc:document.getElementById('oferta-desc').value,fecha:document.getElementById('oferta-fecha').value});toast('✅ Oferta guardada');}
+
+// ═══════════════════════════════════════════
+// DASHBOARD CENTRAL
+// ═══════════════════════════════════════════
+function switchCentral(panel,btn){
+  document.querySelectorAll('.central-panel').forEach(p=>{p.style.display='none';p.classList.remove('active');});
+  document.querySelectorAll('.central-nav-btn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('central-'+panel);
+  if(el){el.style.display='block';el.classList.add('active');}
+  if(btn) btn.classList.add('active');
+  if(panel==='metas') renderMetasList();
+  if(panel==='reunion') renderReunionChecklist();
+}
+
+function renderMetasList(){
+  const metas=S.get('metas');
+  const metasEl=document.getElementById('metas-list');if(!metasEl) return;
+  metasEl.innerHTML=metas.length?metas.map(m=>{
+    const pct=m.semanal?Math.min(Math.round((m.actual/m.semanal)*100),100):0;
+    const color=NEGCOLORS[m.neg]||'var(--blue2)';
+    return `<div style="padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;">
+        <span style="color:${color}">${NEGNAMES[m.neg]||m.neg} · ${esc(m.metrica)}</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--white3)">Sem: ${m.actual||0}/${m.semanal||0}</span>
+          <span style="color:var(--white3);font-size:10px;">·</span>
+          <span style="color:var(--white3)">Mes: ${m.mensual||'—'}</span>
+          <button onclick="deleteMeta('${m.id}')" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:11px;">✕</button>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
+    </div>`;
+  }).join(''):`<div style="font-size:12px;color:var(--white3);padding:16px 0;">Sin metas aún. Agrega la primera.</div>`;
+}
+
+function deleteMeta(id){let m=S.get('metas');m=m.filter(x=>x.id!==id);S.set('metas',m);renderMetasList();}
+
+function renderReunionChecklist(){
+  const reunionItems=['Revisar leads de la semana por negocio','Revisar gasto en Ads y CPL vs semana anterior','Revisar % de conversión por negocio','Identificar cuello de botella principal','Revisar contenido publicado vs planeado','Definir decisión estratégica de la semana','Actualizar metas semanales','Planear grabaciones de la siguiente semana'];
+  const saved=S.get('reunion_checks');
+  const el=document.getElementById('reunion-checklist');if(!el) return;
+  el.innerHTML=reunionItems.map((item,i)=>{const done=saved[i]||false;return `<div class="check-item${done?' done':''}" onclick="toggleReunionCheck(${i})"><input type="checkbox" ${done?'checked':''}> <label>${item}</label></div>`;}).join('');
+  const notas=S.getObj('reunion_notas');
+  const notasEl=document.getElementById('reunion-notas');if(notasEl&&notas.text) notasEl.value=notas.text;
+}
+
+function saveReunionNotas(){S.set('reunion_notas',{text:document.getElementById('reunion-notas').value});toast('✅ Notas guardadas');}
+function resetReunion(){S.set('reunion_checks',new Array(8).fill(false));renderReunionChecklist();toast('↺ Checklist reseteado');}
+
+function calcularKPIs(){
+  const negs=[{key:'fit',id:'oasis_fit'},{key:'fisio',id:'fisioterapia'},{key:'club',id:'club_natacion'},{key:'estudio',id:'oasis_estudio'}];
+  let totalLeads=0,totalInscritos=0,totalGasto=0;
+  negs.forEach(n=>{
+    totalLeads+=(parseInt(document.getElementById('c-'+n.key+'-leads')?.value)||0);
+    totalInscritos+=(parseInt(document.getElementById('c-'+n.key+'-inscritos')?.value)||0);
+    totalGasto+=(parseFloat(document.getElementById('c-'+n.key+'-gasto')?.value)||0);
+  });
+  const conv=totalLeads?((totalInscritos/totalLeads)*100).toFixed(1):0;
+  document.getElementById('kpi-leads').textContent=totalLeads||'—';
+  document.getElementById('kpi-inscritos').textContent=totalInscritos||'—';
+  document.getElementById('kpi-gasto').textContent='$'+(totalGasto||'—');
+  document.getElementById('kpi-conv').textContent=conv+'%';
+  toast('✅ KPIs calculados');
+}
+
+function saveMeta(){
+  const items=S.get('metas');
+  items.push({id:'m_'+Date.now(),neg:document.getElementById('mm-neg').value,metrica:document.getElementById('mm-metrica').value,semanal:document.getElementById('mm-semanal').value,mensual:document.getElementById('mm-mensual').value,actual:document.getElementById('mm-actual').value});
+  S.set('metas',items);closeModal('modal-meta');renderMetasList();toast('✅ Meta guardada');
+}
+
+// ═══════════════════════════════════════════
+// REPORTE & ANÁLISIS
+// ═══════════════════════════════════════════
+function renderReporte(){
+  const negs=[{id:'oasis_fit',name:'Oasis Fit',color:'var(--fit)'},{id:'fisioterapia',name:'Fisioterapia',color:'var(--fisio)'},{id:'club_natacion',name:'Club Natación',color:'var(--club)'},{id:'oasis_estudio',name:'Oasis Estudio',color:'var(--estudio)'}];
+  document.getElementById('comp-cards').innerHTML=negs.map(n=>{
+    const m=S.getObj('ads_metricas_'+n.id);
+    return `<div class="card"><div class="card-label" style="color:${n.color}">${n.name}</div><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;"><div style="font-size:12px;color:var(--white3);">Leads: <span style="color:var(--white)">${m.leads||'—'}</span></div><div style="font-size:12px;color:var(--white3);">CPL: <span style="color:var(--white)">$${m.cpl||'—'}</span></div><div style="font-size:12px;color:var(--white3);">Conv: <span style="color:var(--white)">${m.conv||'—'}%</span></div></div></div>`;
+  }).join('');
+
+  // Ingreso bars
+  const ingresos=S.getObj('ingresos');
+  document.getElementById('ingreso-bars').innerHTML=negs.map(n=>{
+    const val=ingresos[n.id]||0;const max=Math.max(...negs.map(x=>ingresos[x.id]||0),1);
+    const pct=Math.round((val/max)*100);
+    return `<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:${n.color}">${n.name}</span><span style="color:var(--white)">${val?'$'+val:'—'}</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%;background:${n.color};"></div></div></div>`;
+  }).join('');
+
+  document.getElementById('ingreso-inputs').innerHTML=negs.map(n=>`<div class="field"><label style="color:${n.color}">${n.name} $</label><input type="number" id="ing-${n.id}" placeholder="0" value="${ingresos[n.id]||''}" style="background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--white);font-size:13px;outline:none;width:100%;"></div>`).join('');
+
+  const decisiones=S.get('decisiones');
+  document.getElementById('decisiones-tbody').innerHTML=decisiones.length?decisiones.map(d=>`<tr><td style="font-size:11px;color:var(--white3);">${esc(d.fecha)}</td><td>${esc(d.neg)}</td><td style="font-size:12px;color:var(--white2);">${esc(d.situacion)}</td><td style="font-size:12px;color:var(--white)">${esc(d.decision)}</td><td style="font-size:11px;color:var(--white3);">${esc(d.resultado)}</td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--white3);">Sin decisiones registradas</td></tr>`;
+
+  renderEscalamientos();
+}
+
+function saveIngresos(){
+  const obj={};['oasis_fit','fisioterapia','club_natacion','oasis_estudio'].forEach(n=>{const el=document.getElementById('ing-'+n);if(el)obj[n]=el.value;});
+  S.set('ingresos',obj);renderReporte();toast('✅ Ingresos guardados');
+}
+
+function saveDecision(){
+  const items=S.get('decisiones');
+  items.push({id:'d_'+Date.now(),fecha:new Date().toLocaleDateString('es-MX'),neg:document.getElementById('md-neg').value,situacion:document.getElementById('md-situacion').value,decision:document.getElementById('md-decision').value,resultado:document.getElementById('md-resultado').value});
+  S.set('decisiones',items);closeModal('modal-decision');renderReporte();toast('✅ Decisión guardada');
+}
+
+function renderEscalamientos(){
+  ['contenido','ads'].forEach(tipo=>{
+    const items=S.get('escal_'+tipo);
+    document.getElementById('escalamiento-'+tipo).innerHTML=items.length?items.map(i=>`<div style="display:flex;gap:8px;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="flex:1;font-size:12px;color:var(--white2);">${esc(i.texto)}</div><button onclick="deleteItem('escal_${tipo}','${i.id}',renderEscalamientos)" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:11px;">✕</button></div>`).join(''):`<div style="font-size:12px;color:var(--white3);">Sin items</div>`;
+  });
+}
+
+function openModal(id,extraType){
+  if(extraType) currentEscalamientoType=extraType;
+  document.getElementById(id).classList.add('open');
+}
+
+// ═══════════════════════════════════════════
+// SISTEMAS
+// ═══════════════════════════════════════════
+function renderSistemas(){
+  const procesos=S.get('procesos');
+  const badge={listo:'b-active',borrador:'b-draft',actualizar:'b-paused'};
+  document.getElementById('procesos-tbody').innerHTML=procesos.length?procesos.map(p=>`<tr><td style="color:var(--white)">${esc(p.nombre)}</td><td style="color:var(--white3)">${esc(p.area)}</td><td style="font-size:12px;color:var(--white3);">${esc(p.responsable)}</td><td><span class="badge ${badge[p.status]||'b-draft'}">${ESTADO_ICONS[p.status]||''} ${p.status}</span></td><td><button onclick="deleteItem('procesos','${p.id}',renderSistemas)" style="background:none;border:none;color:var(--white3);cursor:pointer;">✕</button></td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--white3);">Sin procesos documentados</td></tr>`;
+
+  const flujos=S.get('flujos');
+  document.getElementById('flujos-list').innerHTML=flujos.length?flujos.map(f=>`<div class="card" style="margin-bottom:0;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;">${esc(f.nombre)}</div><div style="font-size:12px;color:var(--white3);line-height:1.6;">${esc(f.pasos)}</div></div><button onclick="deleteItem('flujos','${f.id}',renderSistemas)" style="background:none;border:none;color:var(--white3);cursor:pointer;">✕</button></div></div>`).join(''):`<div class="empty"><p>Sin flujos documentados</p></div>`;
+
+  const estandares=S.get('estandares');
+  document.getElementById('estandares-list').innerHTML=estandares.length?estandares.map(e=>`<div style="display:flex;gap:8px;background:var(--black3);border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="flex:1;font-size:12px;color:var(--white2);">${esc(e.texto)}</div><button onclick="deleteItem('estandares','${e.id}',renderSistemas)" style="background:none;border:none;color:var(--white3);cursor:pointer;font-size:11px;">✕</button></div>`).join(''):`<div style="font-size:12px;color:var(--white3);">Sin estándares</div>`;
+
+  const cuellos=S.get('cuellos');
+  const cbadge={abierto:'b-danger',proceso:'b-paused',resuelto:'b-active'};
+  document.getElementById('cuellos-tbody').innerHTML=cuellos.length?cuellos.map(c=>`<tr><td style="color:var(--white)">${esc(c.area)}</td><td style="font-size:12px;color:var(--white2);">${esc(c.problema)}</td><td style="font-size:12px;color:var(--white3);">${esc(c.solucion)}</td><td><span class="badge ${cbadge[c.estado]||'b-draft'}">${ESTADO_ICONS[c.estado]||''} ${c.estado}</span></td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--white3);">Sin cuellos de botella registrados</td></tr>`;
+}
+
+function saveProceso(){const items=S.get('procesos');items.push({id:'p_'+Date.now(),nombre:document.getElementById('mp-nombre').value,area:document.getElementById('mp-area').value,responsable:document.getElementById('mp-responsable').value,desc:document.getElementById('mp-desc').value,status:document.getElementById('mp-status').value});S.set('procesos',items);closeModal('modal-proceso');renderSistemas();toast('✅ Proceso documentado');}
+function saveCuello(){const items=S.get('cuellos');items.push({id:'cu_'+Date.now(),area:document.getElementById('mc2-area').value,problema:document.getElementById('mc2-problema').value,solucion:document.getElementById('mc2-solucion').value,estado:document.getElementById('mc2-estado').value});S.set('cuellos',items);closeModal('modal-cuello');renderSistemas();toast('✅ Guardado');}
+
+// ═══════════════════════════════════════════
+// MODALES PENDIENTES
+// ═══════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+
+// Modal flujo + estándar (dinámicos)
+function openModal(id,extra){
+  if(extra) currentEscalamientoType=extra;
+  const el=document.getElementById(id);
+  if(el){el.classList.add('open');return;}
+  // Flujo y estándar
+  if(id==='modal-flujo'){
+    const html=`<div class="modal"><h3>Agregar Flujo</h3><div class="field"><label>Nombre del flujo</label><input type="text" id="mf-nombre" placeholder="Ej: Flujo de publicación"></div><div class="field"><label>Pasos</label><textarea id="mf-pasos" rows="5" placeholder="1. Paso uno&#10;2. Paso dos..."></textarea></div><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-flujo-dyn')">Cancelar</button><button class="btn btn-blue" onclick="saveFlujo()">Guardar</button></div></div>`;
+    showDynModal('modal-flujo-dyn',html);return;
+  }
+  if(id==='modal-estandar'){
+    const html=`<div class="modal"><h3>Estándar de Ejecución</h3><div class="field"><label>Descripción</label><textarea id="me2-texto" rows="4" placeholder="Ej: Todo video debe tener hook en los primeros 3 segundos..."></textarea></div><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-estandar-dyn')">Cancelar</button><button class="btn btn-blue" onclick="saveEstandar()">Guardar</button></div></div>`;
+    showDynModal('modal-estandar-dyn',html);return;
+  }
+  if(id==='modal-escalamiento'){
+    const html=`<div class="modal"><h3>Agregar a Escalamiento</h3><div class="field"><label>¿Qué está funcionando?</label><textarea id="mesc-texto" rows="4" placeholder="Describe lo que quieres escalar..."></textarea></div><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-esc-dyn')">Cancelar</button><button class="btn btn-blue" onclick="saveEscalamiento()">Guardar</button></div></div>`;
+    showDynModal('modal-esc-dyn',html);return;
+  }
+  if(id==='modal-influencer'){
+    const html=`<div class="modal"><h3>Influencer Estratégico</h3><div class="field"><label>Nombre / @usuario</label><input type="text" id="mi-nombre" placeholder="@nombre"></div><div class="field"><label>Plataforma</label><select id="mi-plat"><option>TikTok</option><option>Instagram</option><option>YouTube</option></select></div><div class="field"><label>Notas</label><textarea id="mi-notas" rows="2" placeholder="¿Por qué sería buena colaboración?"></textarea></div><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-inf-dyn')">Cancelar</button><button class="btn btn-blue" onclick="saveInfluencer()">Guardar</button></div></div>`;
+    showDynModal('modal-inf-dyn',html);return;
+  }
+  if(id==='modal-aq-video'){
+    const html=`<div class="modal"><h3>Micro Video Animado</h3><div class="field"><label>Título</label><input type="text" id="mav-titulo" placeholder="Título del micro video"></div><div class="field"><label>Personaje principal</label><input type="text" id="mav-personaje" placeholder="Nombre del personaje"></div><div class="field"><label>Estado</label><select id="mav-estado"><option value="pendiente">🔵 Pendiente</option><option value="grabado">🟡 En producción</option><option value="publicado">🟢 Publicado</option></select></div><div class="field"><label>Integración con clase real</label><input type="text" id="mav-integracion" placeholder="¿Cómo se integra?"></div><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal('modal-aqv-dyn')">Cancelar</button><button class="btn btn-blue" onclick="saveAqVideo()">Guardar</button></div></div>`;
+    showDynModal('modal-aqv-dyn',html);return;
+  }
+}
+
+function showDynModal(id,html){
+  let overlay=document.getElementById(id);
+  if(!overlay){overlay=document.createElement('div');overlay.className='modal-overlay';overlay.id=id;overlay.innerHTML=html;document.body.appendChild(overlay);overlay.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});}
+  overlay.classList.add('open');
+}
+
+function saveFlujo(){const items=S.get('flujos');items.push({id:'f_'+Date.now(),nombre:document.getElementById('mf-nombre')?.value||'',pasos:document.getElementById('mf-pasos')?.value||''});S.set('flujos',items);closeModal('modal-flujo-dyn');renderSistemas();toast('✅ Flujo guardado');}
+function saveEstandar(){const items=S.get('estandares');items.push({id:'e_'+Date.now(),texto:document.getElementById('me2-texto')?.value||''});S.set('estandares',items);closeModal('modal-estandar-dyn');renderSistemas();toast('✅ Estándar guardado');}
+function saveEscalamiento(){const items=S.get('escal_'+currentEscalamientoType);items.push({id:'esc_'+Date.now(),texto:document.getElementById('mesc-texto')?.value||''});S.set('escal_'+currentEscalamientoType,items);closeModal('modal-esc-dyn');renderEscalamientos();toast('✅ Guardado');}
+function saveInfluencer(){const items=S.get('influencers');items.push({id:'i_'+Date.now(),nombre:document.getElementById('mi-nombre')?.value||'',plat:document.getElementById('mi-plat')?.value||'',notas:document.getElementById('mi-notas')?.value||''});S.set('influencers',items);closeModal('modal-inf-dyn');renderEventos();toast('✅ Influencer guardado');}
+function saveAqVideo(){const items=S.get('aq_videos');items.push({id:'v_'+Date.now(),titulo:document.getElementById('mav-titulo')?.value||'',personaje:document.getElementById('mav-personaje')?.value||'',estado:document.getElementById('mav-estado')?.value||'pendiente',integracion:document.getElementById('mav-integracion')?.value||''});S.set('aq_videos',items);closeModal('modal-aqv-dyn');renderAquamundo();toast('✅ Video guardado');}
+
+// ═══════════════════════════════════════════
+// UTIL
+// ═══════════════════════════════════════════
+function deleteItem(key,id,callback){
+  const items=S.get(key);S.set(key,items.filter(x=>x.id!==id));if(callback) callback();toast('🗑️ Eliminado');
+}
+
+// ═══════════════════════════════════════════
+// CHATBOT
+// ═══════════════════════════════════════════
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open',chatOpen);
+  if(chatOpen&&!document.getElementById('chat-messages').children.length) addBotMsg('¡Hola Genaro! 👋 Soy tu asistente de marketing OASIS. Conozco toda tu estructura: los 4 negocios, tus pilares de contenido, el ecosistema completo. ¿En qué te puedo ayudar hoy?');
+}
+
+function addBotMsg(text){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');div.className='chat-msg bot';div.textContent=text;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function addUserMsg(text){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');div.className='chat-msg user';div.textContent=text;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+
+const OASIS_CONTEXT=`Eres el asistente de marketing de Genaro Ontiveros Ayala, director de marketing del Ecosistema OASIS en Villahermosa, Tabasco, México.
+
+ESTRUCTURA:
+- 4 negocios: Oasis Fit (planes de alimentación), Fisioterapia, Club Natación, Oasis Estudio (yoga, salsa, zumba)
+- 3 tipos de contenido: Valor (educar, autoridad), Divertido (humanizar, engagement), Testimonio (confianza, conversión)
+- Frecuencia: 3 videos/semana por negocio = 12 videos semanales totales
+
+HORARIO:
+- Lunes: Edición contenido restante + terminar planeación
+- Martes: Publicar videos testimonios + edición
+- Miércoles: Grabación (Kineva + Oasis Estudio) + 6 videos + gestionar Ads
+- Jueves: Publicar videos educativos + editar + estudio guiones
+- Viernes: Publicar videos divertidos + reunión Oasis + guiones
+- Sábado: Grabación (Club + Fit) + 6 videos
+- Domingo: Planeación semana siguiente + edición testimonios
+
+7 PILARES:
+1. Contenido Orgánico
+2. Ads Meta (campaña por negocio, A/B creativos, CPL/ROAS)
+3. Oasis Kids / Aquamundo (universo infantil diferenciador)
+4. Eventos & RP (Mini Olimpiadas, alianzas, leads)
+5. Dashboard Central (KPIs, metas, reunión semanal)
+6. Reporte & Análisis (decisiones basadas en datos)
+7. Sistemas & Procesos (flujos, documentación, estándares)
+
+Da tips prácticos, específicos y accionables. Responde en español. Máximo 3-4 oraciones por respuesta.`;
+
+async function sendChat(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();if(!text) return;
+  input.value='';addUserMsg(text);
+  addBotMsg('...');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:OASIS_CONTEXT,
+        messages:[{role:'user',content:text}]
+      })
+    });
+    const data=await res.json();
+    const msgs=document.getElementById('chat-messages');
+    const dots=msgs.querySelector('.chat-msg.bot:last-child');
+    if(dots&&dots.textContent==='...') dots.remove();
+    const reply=data.content?.[0]?.text||'No pude procesar tu pregunta.';
+    addBotMsg(reply);
+  }catch(e){
+    const msgs=document.getElementById('chat-messages');
+    const dots=msgs.querySelector('.chat-msg.bot:last-child');
+    if(dots&&dots.textContent==='...') dots.remove();
+    addBotMsg('No pude conectarme. Verifica tu conexión e intenta de nuevo.');
+  }
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+// Init reunion checks array if empty
+if(!localStorage.getItem('oasis_gd_reunion_checks')) S.set('reunion_checks',new Array(7).fill(false));
+</script>
+</body>
+</html>

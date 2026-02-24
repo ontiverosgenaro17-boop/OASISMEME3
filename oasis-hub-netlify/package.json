@@ -1,0 +1,18 @@
+{
+  "name": "oasis-hub",
+  "version": "1.0.0",
+  "description": "OASIS Ecosistema Marketing Dashboard",
+  "scripts": {
+    "dev": "netlify dev",
+    "db:migrate": "node db/migrate.js",
+    "db:seed": "node db/seed.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
